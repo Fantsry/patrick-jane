@@ -404,26 +404,25 @@ export function initScrollChoreography({ isReducedMotion }) {
     });
   }
 
-  // Signature Red John 3-stroke mark draws itself sequentially on scroll entry
-  const rjPaths = Array.from(document.querySelectorAll('.red-john-mark path'));
-  if (rjPaths.length) {
-    rjPaths.forEach((p) => {
-      const len = typeof p.getTotalLength === 'function' ? p.getTotalLength() : 40;
-      p.style.strokeDasharray = `${len}`;
-      p.style.strokeDashoffset = `${len}`;
-    });
-
-    gsap.to(rjPaths, {
-      strokeDashoffset: 0,
-      duration: 0.44,
-      stagger: 0.2,
-      ease: 'power2.inOut',
-      scrollTrigger: {
-        trigger: '#spoiler-chamber',
-        start: 'top 86%',
-        once: true
+  // Signature Red John painted mark drips into place on scroll entry
+  const rjMark = document.querySelector('.red-john-mark');
+  if (rjMark) {
+    gsap.fromTo(
+      rjMark,
+      { clipPath: 'inset(0% 0% 100% 0%)', opacity: 0.2 },
+      {
+        clipPath: 'inset(0% 0% 0% 0%)',
+        opacity: 1,
+        duration: 0.78,
+        ease: 'power3.out',
+        clearProps: 'clipPath,opacity',
+        scrollTrigger: {
+          trigger: '#spoiler-chamber',
+          start: 'top 86%',
+          once: true
+        }
       }
-    });
+    );
   }
 
   // 8) Footer monumental Swiss lowercase wordmark reveal
