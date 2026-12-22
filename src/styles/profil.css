@@ -1,0 +1,202 @@
+/* =========================================================
+   ACT 1: PROFILE (SWISSTED "SEVEN" PAPER + SOLID INK SLAB)
+   Warm California parchment ground + cropped monumental "01" +
+   3-column flush-left CBI credits + stark midnight-navy dossier slab.
+   Zero glassmorphism, zero sci-fi lasers.
+   ========================================================= */
+
+.profil-section {
+  position: relative;
+  padding: clamp(82px, 10vw, 148px) clamp(18px, 3.6vw, 52px);
+  background: var(--paper-bg);
+  color: var(--paper-fg);
+  overflow: clip;
+  isolation: isolate;
+}
+
+/* Giant cropped architectural numeral echoing the "seven" poster */
+.profil-giant-num {
+  position: absolute;
+  right: clamp(-24px, -1vw, 24px);
+  top: clamp(-36px, -2vw, 12px);
+  font-family: var(--font-swiss);
+  font-weight: 700;
+  font-size: clamp(12rem, 30vw, 30rem);
+  line-height: 0.76;
+  letter-spacing: -0.075em;
+  color: var(--paper-fg);
+  opacity: 0.065;
+  pointer-events: none;
+  user-select: none;
+  z-index: 1;
+}
+
+.profil-inner {
+  position: relative;
+  z-index: 3;
+  max-width: var(--container-max);
+  margin: 0 auto;
+}
+
+.profil-top-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(260px, 0.85fr);
+  align-items: end;
+  gap: clamp(28px, 4.5vw, 64px);
+  margin-bottom: clamp(36px, 5vw, 60px);
+}
+
+.profil-manifesto {
+  margin: 0;
+  font-family: var(--font-swiss);
+  font-weight: 700;
+  font-size: clamp(4rem, 10.6vw, 10.2rem);
+  line-height: 0.84;
+  letter-spacing: -0.055em;
+  color: var(--paper-fg);
+}
+
+.profil-sublead {
+  margin: clamp(18px, 2.4vw, 28px) 0 0;
+  max-width: 44ch;
+  font: 400 clamp(1rem, 1.24vw, 1.16rem)/1.5 var(--font-swiss);
+  letter-spacing: -0.01em;
+  color: var(--paper-muted);
+}
+
+.profil-credits-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px 24px;
+}
+
+/* Stark Architectural Dark Slab echoing lower black block of "seven" */
+.dossier-slab {
+  background: var(--paper-fg);
+  color: var(--paper-bg);
+}
+
+.dossier-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding: 0 clamp(20px, 3.2vw, 40px);
+  border-bottom: 1px solid color-mix(in srgb, var(--paper-bg) 18%, transparent);
+}
+
+.dossier-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(18px, 3vw, 42px);
+}
+
+.dossier-tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 58px;
+  font: 500 0.88rem/1 var(--font-swiss);
+  letter-spacing: -0.01em;
+  color: color-mix(in srgb, var(--paper-bg) 68%, transparent);
+  transition: color 0.16s;
+}
+
+.tab-idx {
+  font: 700 0.72rem/1 var(--font-mono);
+  color: var(--accent-on-ink);
+  transform: translateY(1px);
+}
+
+.dossier-tab:hover,
+.dossier-tab[aria-selected='true'] {
+  color: var(--paper-bg);
+}
+
+.dossier-tab::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 3px;
+  background: var(--swiss-red);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.24s var(--ease-out-expo);
+}
+
+.dossier-tab[aria-selected='true']::after {
+  transform: scaleX(1);
+}
+
+.dossier-file-code {
+  font: 400 0.76rem/1 var(--font-mono);
+  color: color-mix(in srgb, var(--paper-bg) 68%, transparent);
+}
+
+.dossier-body {
+  padding: clamp(28px, 4.2vw, 56px) clamp(20px, 3.2vw, 40px);
+}
+
+.pane-title {
+  margin: 0 0 clamp(28px, 3.8vw, 44px);
+  font-family: var(--font-swiss);
+  font-weight: 700;
+  font-size: clamp(1.85rem, 3.4vw, 2.9rem);
+  line-height: 0.96;
+  letter-spacing: -0.045em;
+  color: var(--paper-bg);
+}
+
+/* Pure Mathematical Swiss 3-Column Ledger inside the solid ink slab */
+.swiss-ledger-grid {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(24px, 4vw, 56px);
+}
+
+.ledger-cell {
+  padding-top: 16px;
+  border-top: 1px solid color-mix(in srgb, var(--paper-bg) 24%, transparent);
+}
+
+.ledger-cell dt {
+  font: 700 0.76rem/1 var(--font-mono);
+  letter-spacing: 0.03em;
+  color: var(--accent-on-ink);
+  margin-bottom: 12px;
+}
+
+.ledger-cell dd {
+  margin: 0;
+  font: 400 clamp(0.98rem, 1.18vw, 1.12rem)/1.54 var(--font-swiss);
+  letter-spacing: -0.01em;
+  color: var(--paper-bg);
+}
+
+@media (max-width: 900px) {
+  .profil-top-grid,
+  .swiss-ledger-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .profil-credits-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .dossier-file-code {
+    display: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .profil-credits-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}

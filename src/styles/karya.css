@@ -1,0 +1,202 @@
+/* =========================================================
+   ACT 2: FOUR SYMBOLS (JOSEF MULLER-BROCKMANN EXHIBITION WALL)
+   Asymmetric 12-column Swiss spread with zero heavy drop shadows,
+   razor-clean plates, and wet-ink drafting proof reveal.
+   ========================================================= */
+
+.karya-section {
+  position: relative;
+  padding: clamp(82px, 10vw, 148px) clamp(18px, 3.6vw, 52px);
+  background: var(--paper-bg);
+  color: var(--paper-fg);
+  overflow: clip;
+  isolation: isolate;
+}
+
+.karya-inner {
+  max-width: var(--container-max);
+  margin: 0 auto;
+}
+
+.karya-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(240px, 0.75fr);
+  align-items: end;
+  gap: 24px 48px;
+  margin-bottom: clamp(24px, 3.2vw, 38px);
+}
+
+.karya-title {
+  margin: 0;
+  font-family: var(--font-swiss);
+  font-weight: 700;
+  font-size: clamp(3.4rem, 9.2vw, 8.8rem);
+  line-height: 0.85;
+  letter-spacing: -0.055em;
+  color: var(--paper-fg);
+}
+
+.karya-head-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.karya-cue {
+  margin: 0;
+  font: 500 0.82rem/1.42 var(--font-swiss);
+  letter-spacing: -0.01em;
+  color: var(--paper-muted);
+}
+
+.swiss-rule-divider {
+  width: 100%;
+  height: 1px;
+  background: var(--paper-rule);
+  margin-bottom: clamp(44px, 6vw, 84px);
+  overflow: hidden;
+}
+
+.swiss-rule-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--paper-fg);
+  transform-origin: left center;
+}
+
+/* Asymmetric 12-Column Swiss Exhibition Spread */
+.art-spread {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(44px, 6vw, 96px) clamp(20px, 3.4vw, 56px);
+  align-items: start;
+}
+
+.art-piece {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.art-piece:nth-child(1) {
+  grid-column: 1 / 8;
+}
+
+.art-piece:nth-child(2) {
+  grid-column: 8 / 13;
+  margin-top: clamp(54px, 8vw, 132px);
+}
+
+.art-piece:nth-child(3) {
+  grid-column: 1 / 6;
+}
+
+.art-piece:nth-child(4) {
+  grid-column: 6 / 13;
+  margin-top: clamp(38px, 6vw, 96px);
+}
+
+.art-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 640 / 760;
+  overflow: hidden;
+  border: 1px solid var(--paper-rule);
+  background: #f3ebdd;
+  cursor: crosshair;
+  touch-action: pan-y;
+}
+
+.art-canvas-color,
+.art-canvas-ink {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.art-canvas-ink {
+  pointer-events: none;
+}
+
+.art-meta {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--paper-rule);
+}
+
+.art-meta-left {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.art-num {
+  font: 500 0.72rem/1 var(--font-mono);
+  color: var(--accent-on-paper);
+}
+
+.art-title {
+  margin: 0;
+  font-family: var(--font-swiss);
+  font-weight: 700;
+  font-size: clamp(1.45rem, 2.2vw, 1.95rem);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  color: var(--paper-fg);
+}
+
+.art-line {
+  margin: 2px 0 0;
+  max-width: 36ch;
+  font: 400 0.9rem/1.45 var(--font-swiss);
+  letter-spacing: -0.01em;
+  color: var(--paper-muted);
+}
+
+.art-ink-btn {
+  flex-shrink: 0;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--paper-rule);
+  background: transparent;
+  color: var(--paper-fg);
+  font: 500 0.78rem/1 var(--font-swiss);
+  letter-spacing: -0.01em;
+  transition: background-color 0.16s, color 0.16s, border-color 0.16s;
+}
+
+.art-ink-btn:hover {
+  border-color: var(--paper-fg);
+  background: var(--paper-fg);
+  color: var(--paper-bg);
+}
+
+.art-ink-btn[aria-pressed='true'] {
+  background: var(--swiss-red);
+  border-color: var(--swiss-red);
+  color: #ffffff;
+}
+
+@media (max-width: 900px) {
+  .karya-head {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .art-spread {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+
+  .art-piece:nth-child(n) {
+    grid-column: 1 / -1;
+    margin-top: 0;
+  }
+}

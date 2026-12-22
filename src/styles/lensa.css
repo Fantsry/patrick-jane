@@ -1,0 +1,174 @@
+/* =========================================================
+   LENSA JELI: SWISS OPTICAL RETICLE LOUPE & ARCHIVAL CALLOUT
+   Clean minimal circular optical instrument + flat matte note.
+   ========================================================= */
+
+.obs-pins-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.obs-pin {
+  position: absolute;
+  left: var(--px);
+  top: var(--py);
+  width: 44px;
+  height: 44px;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  transition: opacity 0.18s var(--ease-swiss), transform 0.18s var(--ease-swiss);
+}
+
+.hero.lens-locked .obs-pin,
+.obs-pin:hover,
+.obs-pin:focus-visible,
+.obs-pin.is-active {
+  opacity: 1;
+}
+
+.obs-pin::before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--swiss-red);
+  border: 2px solid var(--ink-fg);
+  transition: transform 0.18s var(--ease-out-expo), background-color 0.18s;
+}
+
+.obs-pin:hover::before,
+.obs-pin.is-active::before {
+  transform: scale(1.35);
+  background: #ffffff;
+  border-color: var(--swiss-red);
+}
+
+.obs-pin::after {
+  content: '';
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--ink-fg) 52%, transparent);
+}
+
+/* Floating Swiss Optical Loupe */
+.jelly-lens {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 120px;
+  height: 120px;
+  margin-left: -60px;
+  margin-top: -60px;
+  z-index: 100;
+  pointer-events: none;
+  opacity: 0;
+  color: var(--ink-fg);
+  transform: translate3d(-240px, -240px, 0) scale(0.75);
+  transition: opacity 0.18s var(--ease-swiss);
+  will-change: transform, opacity;
+}
+
+.jelly-lens.is-visible {
+  opacity: 1;
+}
+
+.lens-rim {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-optic);
+  border: 1.5px solid var(--ink-fg);
+  background: color-mix(in srgb, var(--ink-fg) 6%, transparent);
+}
+
+.jelly-lens.is-locked-note .lens-rim {
+  border-color: var(--swiss-red);
+}
+
+.lens-reticle {
+  position: absolute;
+  inset: 8px;
+  width: calc(100% - 16px);
+  height: calc(100% - 16px);
+  transition: transform 0.28s var(--ease-out-expo);
+}
+
+.jelly-lens.is-locked-note .lens-reticle {
+  transform: rotate(45deg);
+}
+
+/* Flat Swiss Archival Observation Card */
+.lens-note-card {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 102;
+  width: min(268px, calc(100vw - 32px));
+  background: #f3ebdd;
+  color: #12161e;
+  border: 1px solid rgb(18 22 30 / 22%);
+  border-top: 3px solid var(--swiss-red);
+  pointer-events: none;
+  opacity: 0;
+  transform: translate3d(-400px, -400px, 0);
+  transition: opacity 0.16s var(--ease-swiss);
+}
+
+.lens-note-card.is-open {
+  opacity: 1;
+}
+
+.lens-note-kicker {
+  display: block;
+  padding: 10px 14px 0;
+  font: 700 0.7rem/1 var(--font-mono);
+  letter-spacing: 0.04em;
+  color: #9e1a16;
+}
+
+.lens-note-inner {
+  padding: 6px 14px 14px;
+}
+
+.lens-note-title {
+  margin: 0 0 6px;
+  font: 700 1.06rem/1.12 var(--font-swiss);
+  letter-spacing: -0.025em;
+  text-transform: lowercase;
+  color: #12161e;
+}
+
+.lens-note-body {
+  margin: 0;
+  font: 400 0.86rem/1.44 var(--font-swiss);
+  color: #4b4139;
+}
+
+@media (max-width: 900px) {
+  .hero:not(.lens-locked) .obs-pin {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .jelly-lens {
+    width: 86px;
+    height: 86px;
+    margin-left: -43px;
+    margin-top: -43px;
+  }
+
+  .lens-note-card {
+    left: 16px !important;
+    right: 16px;
+    top: auto !important;
+    bottom: 16px;
+    width: auto;
+    transform: none !important;
+  }
+}

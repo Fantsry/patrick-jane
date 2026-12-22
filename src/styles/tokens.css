@@ -1,0 +1,302 @@
+/* =========================================================
+   TOKENS & BASE ARCHITECTURE: SWISS STYLE · THE MENTALIST EDITION
+   Midnight Waistcoat Navy (#12161E), Warm California Parchment (#F3EBDD),
+   Dried Red John Crimson (#A91D19), Steeped Tea Warm Accent (#E8C99B).
+   Full Polarity Toggle: data-theme="swiss" | "inverse"
+   ========================================================= */
+
+:root,
+[data-theme='swiss'] {
+  /* Midnight Waistcoat Navy Field (Hero, Gallery, Footer) */
+  --ink-bg: #12161e;
+  --ink-surface: #1b212d;
+  --ink-fg: #f3ebdd;
+  --ink-muted: #b4aca0;
+  --ink-rule: rgb(243 235 221 / 18%);
+
+  /* Warm California Parchment Field (Profile, Four Symbols) */
+  --paper-bg: #f3ebdd;
+  --paper-surface: #e8decb;
+  --paper-fg: #12161e;
+  --paper-muted: #52463e;
+  --paper-rule: rgb(18 22 30 / 18%);
+
+  /* Full-Bleed Dried Red John Crimson Field (Interlude, Facts) */
+  --swiss-red: #a91d19;
+  --swiss-red-hover: #8f1714;
+  --swiss-red-fg: #f3ebdd;
+  --swiss-red-warm: #e8c99b;
+  --swiss-red-rule: rgb(243 235 221 / 30%);
+
+  /* Accessible text accent tokens (WCAG AA verified >= 6.1:1) */
+  --accent-on-paper: #9e1a16;
+  --accent-on-ink: #ff6b61;
+
+  /* Swiss Neo-Grotesk + CBI Case-File Typewriter Mono */
+  --font-swiss: 'Archivo', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --font-mono: 'Courier Prime', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+  /* Pure flat architectural geometry: 0px cuts; 50% strictly for optical instruments */
+  --radius-flat: 0px;
+  --radius-optic: 50%;
+
+  --ease-swiss: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --header-h: 58px;
+  --container-max: 1440px;
+
+  color-scheme: dark;
+}
+
+/* Inverted Polarity: flips Parchment <-> Midnight Waistcoat cleanly */
+[data-theme='inverse'] {
+  --ink-bg: #f3ebdd;
+  --ink-surface: #e7dcc8;
+  --ink-fg: #12161e;
+  --ink-muted: #52463e;
+  --ink-rule: rgb(18 22 30 / 18%);
+
+  --paper-bg: #12161e;
+  --paper-surface: #1b212d;
+  --paper-fg: #f3ebdd;
+  --paper-muted: #b4aca0;
+  --paper-rule: rgb(243 235 221 / 20%);
+
+  --swiss-red: #a91d19;
+  --swiss-red-hover: #c0231e;
+  --swiss-red-fg: #f3ebdd;
+  --swiss-red-warm: #e8c99b;
+  --swiss-red-rule: rgb(243 235 221 / 30%);
+
+  --accent-on-paper: #ff6b61;
+  --accent-on-ink: #9e1a16;
+
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  overflow-x: clip;
+  background-color: var(--ink-bg);
+  color: var(--ink-fg);
+  font-family: var(--font-swiss);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  overflow-x: clip;
+  background-color: var(--ink-bg);
+  color: var(--ink-fg);
+  line-height: 1.48;
+  transition: background-color 0.25s var(--ease-swiss), color 0.25s var(--ease-swiss);
+}
+
+/* Tactile warm paper & 35mm film grain */
+.swiss-grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)' opacity='0.042'/%3E%3C/svg%3E");
+}
+
+main,
+.site-footer {
+  position: relative;
+  z-index: 2;
+}
+
+img,
+svg,
+canvas {
+  display: block;
+}
+
+button,
+a {
+  font: inherit;
+  color: inherit;
+}
+
+/* R-39: global cursor pointer affordance */
+a[href],
+button:not(:disabled),
+summary,
+select,
+label[for],
+[role='button']:not([aria-disabled='true']),
+[role='tab']:not([aria-disabled='true']) {
+  cursor: pointer;
+}
+
+button:disabled,
+[aria-disabled='true'] {
+  cursor: not-allowed;
+  opacity: 0.48;
+}
+
+button {
+  background: none;
+  border: 0;
+  padding: 0;
+}
+
+a {
+  text-decoration: none;
+}
+
+/* R-32: crisp high-visibility focus ring */
+a:focus-visible,
+button:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2.5px solid var(--swiss-red);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: var(--swiss-red);
+  color: #f3ebdd;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 300;
+  padding: 10px 16px;
+  background: var(--swiss-red);
+  color: #ffffff;
+  font: 600 0.82rem/1 var(--font-swiss);
+  letter-spacing: -0.01em;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+/* =========================================================
+   SHARED SWISS MICRO-CREDIT BLOCKS & FLAT ARCHITECTURAL CONTROLS
+   ========================================================= */
+
+.swiss-credit-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.swiss-credit-col p {
+  margin: 0;
+  font: 500 0.78rem/1.24 var(--font-swiss);
+  letter-spacing: -0.015em;
+  color: var(--ink-fg);
+}
+
+.swiss-credit-col.is-paper p {
+  color: var(--paper-fg);
+}
+
+.credit-dash {
+  display: block;
+  width: 14px;
+  height: 2px;
+  background: currentColor;
+  opacity: 0.9;
+}
+
+.swiss-section-num {
+  display: block;
+  margin-bottom: 10px;
+  font: 700 0.8rem/1 var(--font-mono);
+  letter-spacing: 0.04em;
+  color: var(--accent-on-paper);
+}
+
+.swiss-section-num.is-dark {
+  color: var(--accent-on-ink);
+}
+
+.swiss-section-num.is-red {
+  color: #ffffff;
+}
+
+/* Pure Flat Swiss Buttons */
+.swiss-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 46px;
+  padding: 0 22px;
+  border-radius: var(--radius-flat);
+  font: 500 0.84rem/1 var(--font-swiss);
+  letter-spacing: -0.01em;
+  transition: background-color 0.16s var(--ease-swiss), color 0.16s var(--ease-swiss),
+    border-color 0.16s var(--ease-swiss), opacity 0.16s;
+}
+
+.swiss-btn-red {
+  background: var(--swiss-red);
+  color: #ffffff;
+}
+
+.swiss-btn-red:hover {
+  background: var(--swiss-red-hover);
+}
+
+.swiss-btn-red:active {
+  opacity: 0.86;
+}
+
+.swiss-btn-ghost {
+  border: 1px solid var(--ink-rule);
+  color: var(--ink-fg);
+  background: transparent;
+}
+
+.swiss-btn-ghost:hover {
+  border-color: var(--ink-fg);
+  background: var(--ink-fg);
+  color: var(--ink-bg);
+}
+
+.swiss-btn-ghost[aria-pressed='true'] {
+  background: var(--ink-fg);
+  color: var(--ink-bg);
+  border-color: var(--ink-fg);
+}
+
+.swiss-btn-ink {
+  background: var(--paper-fg);
+  color: var(--paper-bg);
+}
+
+.swiss-btn-ink:hover {
+  background: var(--swiss-red);
+  color: #ffffff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,735 @@
+/* =========================================================
+   ACT 3: GALLERY (K / J / P DARK FLOATING PORTRAIT EXHIBITION)
+   ACT 4: FACTS (SWISSTED "THE JAM" FULL-BLEED VERMILION POSTER)
+   & MONUMENTAL SWISS FOOTER
+   ========================================================= */
+
+.galeri-section {
+  position: relative;
+  background: var(--ink-bg);
+  color: var(--ink-fg);
+  overflow: clip;
+  isolation: isolate;
+}
+
+.galeri-viewport {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: calc(var(--header-h) + 26px) 0 clamp(40px, 5.5vh, 64px);
+  overflow: hidden;
+}
+
+/* Spread Swiss Axis Letters directly evoking K / your / J / model / P reference */
+.galeri-spread-axis {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 clamp(18px, 3.6vw, 52px) 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--ink-rule);
+  user-select: none;
+}
+
+.axis-letter {
+  font: 500 clamp(1.35rem, 2.2vw, 2rem)/1 var(--font-swiss);
+  color: var(--ink-fg);
+}
+
+.axis-micro {
+  font: 500 0.7rem/1 var(--font-swiss);
+  letter-spacing: 0.02em;
+  color: var(--ink-muted);
+}
+
+.galeri-head {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: var(--container-max);
+  margin: clamp(22px, 3.4vh, 36px) auto clamp(24px, 3.6vh, 40px);
+  padding: 0 clamp(18px, 3.6vw, 52px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 32px;
+}
+
+.galeri-title {
+  margin: 0;
+  font-family: var(--font-swiss);
+  font-weight: 700;
+  font-size: clamp(2.8rem, 6.8vw, 6.2rem);
+  line-height: 0.86;
+  letter-spacing: -0.055em;
+  color: var(--ink-fg);
+}
+
+.galeri-progress-wrap {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.galeri-counter {
+  font: 500 0.78rem/1 var(--font-mono);
+  color: var(--ink-fg);
+}
+
+.galeri-bar {
+  display: block;
+  width: 112px;
+  height: 2px;
+  background: var(--ink-rule);
+  overflow: hidden;
+}
+
+.galeri-bar-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--swiss-red);
+  transform-origin: left center;
+  transform: scaleX(0.2);
+}
+
+.galeri-rail-mask {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  overflow: visible;
+  padding-left: clamp(18px, 3.6vw, 52px);
+}
+
+.galeri-rail {
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(28px, 4.8vw, 72px);
+  width: max-content;
+  padding-right: clamp(48px, 8vw, 130px);
+  will-change: transform;
+}
+
+/* Staggered floating borderless photography (K/J/P exhibition rhythm) */
+.gallery-item {
+  position: relative;
+  flex: 0 0 auto;
+  width: clamp(260px, 28vw, 410px);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  text-align: left;
+  will-change: transform;
+}
+
+.gallery-item:nth-child(even) {
+  width: clamp(230px, 24vw, 350px);
+  margin-top: clamp(32px, 5vh, 64px);
+}
+
+.gallery-thumb-box {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: var(--ink-surface);
+}
+
+.gallery-item:nth-child(3) .gallery-thumb-box,
+.gallery-item:nth-child(5) .gallery-thumb-box {
+  aspect-ratio: 1 / 1.05;
+}
+
+.gallery-thumb-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: sepia(0.14) contrast(1.09) saturate(0.45);
+  transition: transform 0.55s var(--ease-out-expo), filter 0.35s;
+}
+
+.gallery-thumb-box img[src*='patrick-jane-3'] {
+  transform: scale(1.08);
+  transform-origin: 70% 28%;
+}
+
+.gallery-item:hover .gallery-thumb-box img[src*='patrick-jane-3'],
+.gallery-item:focus-visible .gallery-thumb-box img[src*='patrick-jane-3'] {
+  transform: scale(1.13);
+}
+
+.gallery-item:hover .gallery-thumb-box img,
+.gallery-item:focus-visible .gallery-thumb-box img {
+  transform: scale(1.04);
+  filter: sepia(0.02) contrast(1.06) saturate(0.98);
+}
+
+.gallery-item-meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--ink-rule);
+}
+
+.gallery-code {
+  font: 500 0.72rem/1 var(--font-mono);
+  color: var(--accent-on-ink);
+}
+
+.gallery-caption {
+  font: 500 0.88rem/1.2 var(--font-swiss);
+  letter-spacing: -0.015em;
+  color: var(--ink-fg);
+}
+
+/* =========================================================
+   ACCESSIBLE SWISS LIGHTBOX MODAL (<dialog>)
+   ========================================================= */
+
+.gallery-modal {
+  width: min(1020px, calc(100vw - 28px));
+  max-height: calc(100vh - 32px);
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--ink-rule);
+  border-radius: var(--radius-flat);
+  background: var(--ink-bg);
+  color: var(--ink-fg);
+  overflow: hidden;
+}
+
+.gallery-modal::backdrop {
+  background: rgb(10 10 10 / 88%);
+}
+
+.gallery-modal[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  animation: swiss-modal-in 0.24s var(--ease-out-expo);
+}
+
+@keyframes swiss-modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 20px;
+  border-bottom: 1px solid var(--ink-rule);
+}
+
+.modal-header-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font: 500 0.78rem/1 var(--font-mono);
+  color: var(--ink-muted);
+}
+
+.modal-close-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 14px;
+  font: 500 0.82rem/1 var(--font-swiss);
+  color: var(--ink-fg);
+  border: 1px solid var(--ink-rule);
+  transition: background-color 0.16s, color 0.16s, border-color 0.16s;
+}
+
+.modal-close-btn:hover {
+  background: var(--swiss-red);
+  border-color: var(--swiss-red);
+  color: #ffffff;
+}
+
+.modal-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(240px, 0.65fr);
+  min-height: 0;
+  overflow: auto;
+}
+
+.modal-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: clamp(16px, 3vw, 32px);
+  background: #0b0b0b;
+}
+
+.modal-stage img {
+  max-width: 100%;
+  max-height: 62vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.modal-photo-error {
+  padding: 18px 24px;
+  border: 1px solid var(--swiss-red);
+  color: #f3ebdd;
+  font: 700 0.82rem/1.4 var(--font-mono);
+  text-align: center;
+}
+
+.modal-nav-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  background: rgb(17 17 17 / 86%);
+  border: 1px solid rgb(242 240 235 / 32%);
+  color: #f2f0eb;
+  font: 500 1.05rem/1 var(--font-swiss);
+  transition: background-color 0.16s, border-color 0.16s;
+}
+
+.modal-nav-btn:hover {
+  background: var(--swiss-red);
+  border-color: var(--swiss-red);
+  color: #ffffff;
+}
+
+.modal-prev { left: 14px; }
+.modal-next { right: 14px; }
+
+.modal-details {
+  padding: clamp(22px, 3vw, 36px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+  background: var(--ink-bg);
+  border-left: 1px solid var(--ink-rule);
+}
+
+.modal-detail-kicker {
+  font: 500 0.72rem/1 var(--font-mono);
+  color: var(--accent-on-ink);
+}
+
+.modal-detail-title {
+  margin: 0;
+  font-family: var(--font-swiss);
+  font-weight: 700;
+  font-size: clamp(1.5rem, 2.4vw, 2.1rem);
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+  text-transform: lowercase;
+  color: var(--ink-fg);
+}
+
+.modal-detail-note {
+  margin: 0;
+  font: 400 0.94rem/1.55 var(--font-swiss);
+  color: var(--ink-muted);
+}
+
+.modal-thumbs {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 20px;
+  border-top: 1px solid var(--ink-rule);
+  background: var(--ink-surface);
+}
+
+.modal-thumb-btn {
+  width: 48px;
+  height: 48px;
+  padding: 2px;
+  border: 1.5px solid transparent;
+  overflow: hidden;
+  opacity: 0.5;
+  transition: opacity 0.16s, border-color 0.16s;
+}
+
+.modal-thumb-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+}
+
+.modal-thumb-btn:hover {
+  opacity: 0.92;
+}
+
+.modal-thumb-btn[aria-current='true'] {
+  opacity: 1;
+  border-color: var(--swiss-red);
+}
+
+/* =========================================================
+   ACT 4: FACTS (SWISSTED "THE JAM" FULL-BLEED VERMILION POSTER)
+   ========================================================= */
+
+.fakta-section {
+  position: relative;
+  padding: clamp(82px, 10vw, 148px) clamp(18px, 3.6vw, 52px);
+  background: var(--swiss-red);
+  color: var(--swiss-red-fg);
+  overflow: clip;
+}
+
+.fakta-inner {
+  max-width: var(--container-max);
+  margin: 0 auto;
+}
+
+.fakta-top-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(220px, 0.75fr);
+  align-items: start;
+  gap: 24px 48px;
+  padding-bottom: clamp(36px, 5vw, 64px);
+  border-bottom: 1px solid var(--swiss-red-rule);
+}
+
+.fakta-title {
+  margin: 0;
+  font-family: var(--font-swiss);
+  font-weight: 700;
+  font-size: clamp(3.4rem, 9.2vw, 8.8rem);
+  line-height: 0.84;
+  letter-spacing: -0.055em;
+  color: var(--swiss-red-fg);
+}
+
+/* Flush-right lowercase Swiss poster metadata (the jam reference) */
+.fakta-poster-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 18px;
+  text-align: right;
+  padding-top: 10px;
+}
+
+.fakta-poster-meta p {
+  margin: 0;
+  font: 500 0.86rem/1.35 var(--font-swiss);
+  letter-spacing: -0.015em;
+  color: var(--swiss-red-fg);
+}
+
+/* Monumental Swiss Typographic Odometers (paper & ink contrast on red) */
+.fakta-odometers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(24px, 4vw, 56px);
+  padding: clamp(40px, 5.5vw, 72px) 0;
+  border-bottom: 1px solid var(--swiss-red-rule);
+}
+
+.stat-block {
+  display: flex;
+  flex-direction: column;
+}
+
+.stat-num {
+  display: inline-flex;
+  align-items: baseline;
+  font-family: var(--font-swiss);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(4.2rem, 10.2vw, 9.6rem);
+  line-height: 0.94;
+  letter-spacing: -0.06em;
+}
+
+.stat-num.is-paper {
+  color: var(--swiss-red-fg);
+}
+
+.stat-num.is-warm {
+  color: var(--swiss-red-warm);
+}
+
+.odo-digit {
+  display: inline-block;
+  height: 0.96em;
+  overflow: hidden;
+  vertical-align: top;
+}
+
+.odo-reel {
+  display: flex;
+  flex-direction: column;
+  will-change: transform;
+}
+
+.odo-reel span {
+  display: block;
+  height: 0.96em;
+  line-height: 0.96;
+}
+
+.stat-label {
+  margin-top: 12px;
+  font: 500 0.82rem/1 var(--font-swiss);
+  letter-spacing: -0.01em;
+  color: var(--swiss-red-fg);
+}
+
+/* Verified Credits Strip on Swiss Red */
+.credits-strip {
+  margin: 0 0 clamp(40px, 5vw, 64px);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(20px, 4vw, 48px);
+  padding: clamp(28px, 4vw, 44px) 0;
+  border-bottom: 1px solid var(--swiss-red-rule);
+}
+
+.credit-item dt {
+  font: 500 0.78rem/1 var(--font-swiss);
+  color: #ffffff;
+  margin-bottom: 8px;
+}
+
+.credit-item dd {
+  margin: 0;
+  font-family: var(--font-swiss);
+  font-weight: 700;
+  font-size: clamp(1.35rem, 2.2vw, 1.95rem);
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  color: var(--swiss-red-fg);
+}
+
+/* Midnight Waistcoat Redacted Red John Spoiler Strip */
+.spoiler-chamber {
+  background: #12161e;
+  color: #f3ebdd;
+  padding: clamp(22px, 3.2vw, 36px);
+}
+
+.spoiler-bar-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.spoiler-brand-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.red-john-mark {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+}
+
+.spoiler-title-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.spoiler-kicker {
+  font: 700 0.74rem/1 var(--font-mono);
+  color: #ff6b61;
+}
+
+.spoiler-label {
+  font-family: var(--font-swiss);
+  font-weight: 700;
+  font-size: clamp(1.6rem, 2.8vw, 2.3rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: #f3ebdd;
+}
+
+.spoiler-redacted-preview {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid rgb(243 235 221 / 16%);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.redact-bar {
+  display: inline-block;
+  height: 14px;
+  background: #f3ebdd;
+  opacity: 0.22;
+}
+
+.redact-bar.w-sm { width: 72px; }
+.redact-bar.w-md { width: 148px; }
+.redact-bar.w-lg { width: 210px; }
+.redact-bar.w-xl { width: 270px; max-width: 100%; }
+
+.redact-note {
+  flex: 1 1 100%;
+  margin-top: 6px;
+  font: 400 0.82rem/1.4 var(--font-mono);
+  color: #b4aca0;
+}
+
+.spoiler-content {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--swiss-red);
+  max-width: 64ch;
+}
+
+.spoiler-content p {
+  margin: 0;
+  font: 400 1.04rem/1.6 var(--font-swiss);
+  color: #f3ebdd;
+}
+
+/* =========================================================
+   MONUMENTAL SWISS POSTER WORDMARK FOOTER
+   ========================================================= */
+
+.site-footer {
+  background: var(--ink-bg);
+  color: var(--ink-fg);
+  padding: clamp(48px, 7vw, 96px) clamp(18px, 3.6vw, 52px) clamp(26px, 3.6vw, 40px);
+  overflow: clip;
+}
+
+.footer-wordmark-wrap {
+  max-width: var(--container-max);
+  margin: 0 auto clamp(28px, 4vw, 52px);
+  overflow: hidden;
+}
+
+.footer-giant-wordmark {
+  display: block;
+  font-family: var(--font-swiss);
+  font-weight: 700;
+  font-size: clamp(3.2rem, 15.2vw, 15.6rem);
+  line-height: 0.84;
+  letter-spacing: -0.06em;
+  white-space: nowrap;
+  user-select: none;
+  color: var(--ink-fg);
+  will-change: transform, opacity;
+}
+
+.footer-ledger {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding-top: 20px;
+  border-top: 1px solid var(--ink-rule);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: center;
+  gap: 14px 24px;
+}
+
+.footer-cell {
+  font: 500 0.8rem/1.3 var(--font-swiss);
+  color: var(--ink-muted);
+}
+
+.footer-cell.is-right {
+  justify-self: end;
+}
+
+.footer-disclaimer {
+  margin: 0;
+  color: var(--ink-fg);
+}
+
+.back-top-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: var(--ink-fg);
+  transition: color 0.16s;
+}
+
+.back-top-link:hover {
+  color: var(--accent-on-ink);
+}
+
+/* Mobile & narrow breakpoints */
+@media (max-width: 900px) {
+  .galeri-viewport {
+    min-height: auto;
+    padding: 68px 0 60px;
+  }
+
+  .galeri-progress-wrap {
+    display: none;
+  }
+
+  .galeri-rail-mask {
+    padding: 0 18px;
+  }
+
+  .galeri-rail {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    padding-right: 0;
+    gap: 32px;
+  }
+
+  .gallery-item,
+  .gallery-item:nth-child(even) {
+    width: 100%;
+    margin-top: 0;
+  }
+
+  .fakta-top-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .fakta-poster-meta {
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .fakta-odometers,
+  .credits-strip,
+  .modal-body,
+  .footer-ledger {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-cell.is-right {
+    justify-self: start;
+  }
+
+  .modal-details {
+    border-left: 0;
+    border-top: 1px solid var(--ink-rule);
+  }
+}

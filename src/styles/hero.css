@@ -1,0 +1,568 @@
+/* =========================================================
+   SWISS MATHEMATICAL HEADER & ACT 0 HERO (GISELLE POSTER)
+   ========================================================= */
+
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 80;
+  height: var(--header-h);
+  background: color-mix(in srgb, var(--ink-bg) 94%, transparent);
+  color: var(--ink-fg);
+  border-bottom: 1px solid var(--ink-rule);
+  transition: background-color 0.25s var(--ease-swiss), color 0.25s var(--ease-swiss),
+    border-color 0.25s var(--ease-swiss);
+}
+
+.site-header.on-paper {
+  background: color-mix(in srgb, var(--paper-bg) 95%, transparent);
+  color: var(--paper-fg);
+  border-bottom-color: var(--paper-rule);
+}
+
+.site-header.on-red {
+  background: color-mix(in srgb, var(--swiss-red) 96%, transparent);
+  color: var(--swiss-red-fg);
+  border-bottom-color: var(--swiss-red-rule);
+}
+
+.header-inner {
+  max-width: var(--container-max);
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 clamp(18px, 3.6vw, 52px);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 16px;
+}
+
+.brand-link {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  font: 600 0.88rem/1 var(--font-swiss);
+  letter-spacing: -0.02em;
+  transition: opacity 0.18s;
+}
+
+.brand-link:hover {
+  opacity: 0.72;
+}
+
+.brand-dot {
+  width: 8px;
+  height: 8px;
+  background: var(--swiss-red);
+  flex-shrink: 0;
+}
+
+.site-header.on-red .brand-dot {
+  background: var(--swiss-red-fg);
+}
+
+.main-nav {
+  justify-self: center;
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(18px, 2.8vw, 42px);
+}
+
+.nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 2px;
+  font: 500 0.8rem/1 var(--font-swiss);
+  letter-spacing: -0.01em;
+  opacity: 0.78;
+  transition: opacity 0.16s;
+}
+
+.site-header.on-red .nav-link,
+.site-header.on-red .nav-idx,
+.site-header.on-red .theme-invert-btn {
+  opacity: 1;
+  color: #ffffff;
+}
+
+.site-header.on-red .nav-link.is-active {
+  font-weight: 700;
+}
+
+.nav-idx {
+  font: 500 0.68rem/1 var(--font-mono);
+  opacity: 0.75;
+  transform: translateY(1px);
+}
+
+.nav-link:hover,
+.nav-link.is-active {
+  opacity: 1;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 7px;
+  height: 2px;
+  background: var(--swiss-red);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.22s var(--ease-out-expo);
+}
+
+.site-header.on-red .nav-link::after {
+  background: var(--swiss-red-fg);
+}
+
+.nav-link.is-active::after {
+  transform: scaleX(1);
+}
+
+.header-tools {
+  justify-self: end;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.theme-invert-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 0 4px;
+  font: 500 0.78rem/1 var(--font-swiss);
+  letter-spacing: -0.01em;
+  opacity: 0.85;
+  transition: opacity 0.16s;
+}
+
+.theme-invert-btn:hover {
+  opacity: 1;
+}
+
+.invert-circle {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1.5px solid currentColor;
+  background: linear-gradient(90deg, currentColor 50%, transparent 50%);
+}
+
+.mobile-menu-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 52px;
+  padding: 0 4px;
+  font: 600 0.82rem/1 var(--font-swiss);
+}
+
+.mobile-nav-drawer {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: var(--ink-bg);
+  color: var(--ink-fg);
+  border-bottom: 1px solid var(--ink-rule);
+  padding: 8px clamp(18px, 3.6vw, 52px) 18px;
+  display: flex;
+  flex-direction: column;
+}
+
+.site-header.on-paper .mobile-nav-drawer {
+  background: var(--paper-bg);
+  color: var(--paper-fg);
+  border-bottom-color: var(--paper-rule);
+}
+
+.site-header.on-red .mobile-nav-drawer {
+  background: var(--swiss-red);
+  color: var(--swiss-red-fg);
+  border-bottom-color: var(--swiss-red-rule);
+}
+
+.mobile-nav-link {
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border-top: 1px solid currentColor;
+  border-top-color: color-mix(in srgb, currentColor 18%, transparent);
+  font: 500 0.96rem/1 var(--font-swiss);
+}
+
+.mobile-nav-link span:first-child {
+  font: 500 0.74rem/1 var(--font-mono);
+  opacity: 0.65;
+}
+
+/* =========================================================
+   ACT 0: HERO (ARMIN HOFMANN GISELLE SWISS POSTER)
+   Monumental vertical spine + flush-left micro-credits +
+   intact portrait emerging out of photographic ink black.
+   ========================================================= */
+
+.hero {
+  position: relative;
+  min-height: 100svh;
+  padding: calc(var(--header-h) + 22px) clamp(18px, 3.6vw, 52px) clamp(24px, 3.6vh, 40px);
+  background: var(--ink-bg);
+  color: var(--ink-fg);
+  overflow: clip;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Monumental vertical rotated Swiss grotesque along far-left spine (Giselle reference) */
+.hero-vertical-spine {
+  position: absolute;
+  left: clamp(10px, 1.4vw, 26px);
+  top: calc(var(--header-h) + 18px);
+  bottom: 22px;
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  pointer-events: none;
+  user-select: none;
+  overflow: hidden;
+}
+
+.vertical-word {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-family: var(--font-swiss);
+  font-weight: 700;
+  font-size: clamp(3.8rem, 9.8vh, 7.6rem);
+  line-height: 0.82;
+  letter-spacing: -0.055em;
+  color: var(--ink-fg);
+  opacity: 0.92;
+  white-space: nowrap;
+  will-change: transform;
+}
+
+.hero-grid {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  max-width: var(--container-max);
+  flex: 1 1 auto;
+  margin: 0 auto;
+  padding-left: clamp(0px, 8.6vw, 128px);
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(300px, 0.95fr);
+  grid-template-rows: auto 1fr auto;
+  column-gap: clamp(24px, 4vw, 64px);
+  row-gap: clamp(18px, 2.8vh, 32px);
+}
+
+/* Top-left flush 3-column Swiss micro-credits */
+.hero-credits-row {
+  grid-column: 1 / 2;
+  grid-row: 1 / 2;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(14px, 2.2vw, 32px);
+  padding-top: 6px;
+}
+
+/* Center-right intact Patrick Jane cutout floating cleanly on photographic black */
+.hero-portrait-stage {
+  grid-column: 2 / 3;
+  grid-row: 1 / 3;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  position: relative;
+  min-height: clamp(380px, 66svh, 760px);
+}
+
+.hero-portrait-frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  will-change: transform;
+}
+
+.hero-portrait-mask {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  will-change: transform;
+}
+
+.hero-portrait-mask img {
+  width: auto;
+  max-width: 100%;
+  height: 100%;
+  max-height: clamp(380px, 74svh, 800px);
+  object-fit: contain;
+  object-position: center bottom;
+  filter: contrast(1.07) saturate(0.86);
+  mask-image: linear-gradient(180deg, #000 0%, #000 84%, rgb(0 0 0 / 35%) 94%, transparent 100%);
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 84%, rgb(0 0 0 / 35%) 94%, transparent 100%);
+  will-change: transform, opacity;
+}
+
+.hero-portrait-fade {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 18%;
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent 0%, var(--ink-bg) 100%);
+}
+
+.hero-photo-error {
+  position: absolute;
+  inset: 24px;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: var(--ink-surface);
+  border: 1px solid var(--swiss-red);
+  color: var(--ink-fg);
+  font: 500 0.82rem/1.4 var(--font-mono);
+  text-align: center;
+}
+
+/* Bottom-left monumental lowercase display & clean controls */
+.hero-editorial {
+  grid-column: 1 / 2;
+  grid-row: 2 / 3;
+  align-self: end;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(18px, 2.6vh, 28px);
+  padding-bottom: 10px;
+}
+
+.hero-title {
+  margin: 0;
+  font-family: var(--font-swiss);
+  font-weight: 700;
+  font-size: clamp(4.2rem, 10vw, 10.2rem);
+  line-height: 0.84;
+  letter-spacing: -0.055em;
+  color: var(--ink-fg);
+}
+
+.kinetic-line-wrap {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+.title-line {
+  display: block;
+  will-change: transform, opacity;
+}
+
+.title-indent {
+  padding-left: clamp(22px, 4.4vw, 72px);
+}
+
+.title-period {
+  color: var(--swiss-red);
+}
+
+.hero-lead {
+  margin: 0;
+  max-width: 38ch;
+  font: 400 clamp(0.98rem, 1.18vw, 1.12rem)/1.5 var(--font-swiss);
+  letter-spacing: -0.01em;
+  color: var(--ink-muted);
+}
+
+.hero-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.hero-controls svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+.switcher-counter {
+  font: 500 0.76rem/1 var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  color: #ffffff;
+}
+
+/* Bottom mathematical Swiss strip */
+.hero-bottom-meta {
+  grid-column: 1 / 3;
+  grid-row: 3 / 4;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 28px;
+  padding-top: 16px;
+  border-top: 1px solid var(--ink-rule);
+}
+
+.hero-plate-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 22px;
+}
+
+.hero-index-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.hero-index-btn {
+  min-width: 40px;
+  min-height: 44px;
+  padding: 0 8px;
+  font: 500 0.78rem/1 var(--font-mono);
+  color: var(--ink-muted);
+  border-bottom: 2px solid transparent;
+  transition: color 0.16s, border-color 0.16s;
+}
+
+.hero-index-btn:hover {
+  color: var(--ink-fg);
+}
+
+.hero-index-btn[aria-pressed='true'] {
+  color: var(--ink-fg);
+  font-weight: 600;
+  border-bottom-color: var(--swiss-red);
+}
+
+.hero-plate-caption {
+  font: 500 0.78rem/1 var(--font-swiss);
+  letter-spacing: -0.01em;
+  color: var(--ink-muted);
+}
+
+/* K/J/P-inspired tiny flush-left scroll cue */
+.scroll-cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 44px;
+  color: var(--ink-fg);
+  transition: opacity 0.18s;
+}
+
+.scroll-cue:hover {
+  opacity: 0.7;
+}
+
+.scroll-cue-text {
+  font: 500 0.7rem/1.25 var(--font-swiss);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  text-align: left;
+  color: var(--ink-muted);
+}
+
+.scroll-cue-arrow {
+  font: 500 1.05rem/1 var(--font-swiss);
+  color: var(--swiss-red);
+}
+
+/* =========================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================= */
+
+@media (max-width: 1120px) {
+  .hero-vertical-spine {
+    display: none;
+  }
+
+  .hero-grid {
+    padding-left: 0;
+  }
+}
+
+@media (max-width: 900px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto auto auto;
+    row-gap: 20px;
+  }
+
+  .hero-credits-row {
+    grid-column: 1 / -1;
+    grid-row: 1 / 2;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hero-credits-row .swiss-credit-col:nth-child(3) {
+    display: none;
+  }
+
+  .hero-portrait-stage {
+    grid-column: 1 / -1;
+    grid-row: 2 / 3;
+    min-height: clamp(290px, 44svh, 420px);
+  }
+
+  .hero-portrait-mask img {
+    max-height: clamp(290px, 44svh, 420px);
+  }
+
+  .hero-editorial {
+    grid-column: 1 / -1;
+    grid-row: 3 / 4;
+    padding-bottom: 4px;
+  }
+
+  .hero-title {
+    font-size: clamp(3.6rem, 16vw, 5.4rem);
+  }
+
+  .title-indent {
+    padding-left: 22px;
+  }
+
+  .hero-bottom-meta {
+    grid-column: 1 / -1;
+    grid-row: 4 / 5;
+  }
+}
+
+@media (max-width: 760px) {
+  .main-nav {
+    display: none;
+  }
+
+  .mobile-menu-btn {
+    display: inline-flex;
+  }
+
+  .header-inner {
+    grid-template-columns: 1fr auto;
+  }
+}
